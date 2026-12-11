@@ -1,0 +1,150 @@
+.block.talk {
+  --ink: var(--palette-b100);
+  --soft: color-mix(in srgb, var(--ink) 64%, transparent);
+  --faint: color-mix(in srgb, var(--ink) 42%, transparent);
+  --rule: color-mix(in srgb, var(--ink) 10%, transparent);
+  position: relative;
+  padding: 120px var(--page-gutter);
+  background: var(--palette-b0);
+  color: var(--ink);
+  font-family: var(--font-site);
+}
+
+.talk-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  align-items: start;
+}
+
+.talk-side {
+  grid-column: 1 / 7;
+  position: sticky;
+  top: 84px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.talk-side h2 {
+  margin: 0;
+  font-size: var(--type-title);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.talk-dek {
+  max-width: 22rem;
+  margin: 0;
+  color: var(--soft);
+  font-size: 17px;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+.talk-body {
+  grid-column: 8 / 13;
+  display: grid;
+  gap: 10px;
+}
+
+.talk-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.talk-item {
+  border-radius: 14px;
+  background: #f8f8f8;
+  transition: background-color 120ms ease-out;
+}
+
+@media (hover: hover) {
+  .talk-item:hover {
+    background: #f2f2f2;
+  }
+}
+
+.talk-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  margin: 0;
+  padding: 20px 22px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  text-wrap: pretty;
+  cursor: pointer;
+}
+
+.talk-sign {
+  flex: none;
+  font-size: 22px;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--faint);
+  transition: transform 200ms ease-out;
+}
+
+.talk-row[aria-expanded="true"] .talk-sign {
+  transform: rotate(45deg);
+}
+
+.talk-answer {
+  max-width: 34em;
+  padding: 0 22px 22px;
+  color: var(--soft);
+  font-size: 16px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.talk-answer p {
+  margin: 0;
+}
+
+.talk-answer p + p {
+  margin-top: 12px;
+}
+
+@container frame (max-width: 1199.98px) {
+  .talk-grid {
+    grid-template-columns: 1fr;
+    row-gap: 40px;
+  }
+
+  .talk-side,
+  .talk-body {
+    grid-column: 1;
+    position: static;
+  }
+}
+
+@container frame (max-width: 809.98px) {
+  .block.talk {
+    padding: 72px var(--page-gutter);
+  }
+
+  .talk-row {
+    padding: 18px;
+    font-size: 16px;
+  }
+
+  .talk-answer {
+    padding: 0 18px 18px;
+    font-size: 15px;
+  }
+}

@@ -4,6 +4,7 @@ import PassModal from "./components/PassModal";
 import { useVisitorPass } from "./hooks/useVisitorPass";
 import Community from "./sections/Community";
 import Hero from "./sections/Hero";
+import SmallTalk from "./sections/SmallTalk";
 import Values from "./sections/Values";
 import Work from "./sections/Work";
 import Writing from "./sections/Writing";
@@ -45,6 +46,7 @@ function App() {
             <Values inkConfig={visitorPass.inkConfig} />
             <Community onNavigate={handleNavigate} />
             <Writing onNavigate={handleNavigate} />
+            <SmallTalk inkConfig={visitorPass.inkConfig} />
           </div>
         </div>
       </div>
