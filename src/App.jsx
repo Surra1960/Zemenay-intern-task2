@@ -3,6 +3,7 @@ import Navbar, { AwwwardsBadge } from "./components/Navbar";
 import PassModal from "./components/PassModal";
 import { useVisitorPass } from "./hooks/useVisitorPass";
 import Community from "./sections/Community";
+import Footer from "./sections/Footer";
 import Hero from "./sections/Hero";
 import SmallTalk from "./sections/SmallTalk";
 import Values from "./sections/Values";
@@ -47,6 +48,10 @@ function App() {
             <Community onNavigate={handleNavigate} />
             <Writing onNavigate={handleNavigate} />
             <SmallTalk inkConfig={visitorPass.inkConfig} />
+            <Footer
+              onNavigate={handleNavigate}
+              inkConfig={visitorPass.inkConfig}
+            />
           </div>
         </div>
       </div>
