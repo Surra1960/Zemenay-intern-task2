@@ -6,6 +6,7 @@ import Community from "./sections/Community";
 import Hero from "./sections/Hero";
 import Values from "./sections/Values";
 import Work from "./sections/Work";
+import Writing from "./sections/Writing";
 
 function App() {
   const visitorPass = useVisitorPass();
@@ -43,6 +44,7 @@ function App() {
             <Work onNavigate={handleNavigate} onHeightChange={setWorkHeight} />
             <Values inkConfig={visitorPass.inkConfig} />
             <Community onNavigate={handleNavigate} />
+            <Writing onNavigate={handleNavigate} />
           </div>
         </div>
       </div>
