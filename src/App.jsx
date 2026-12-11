@@ -2,6 +2,7 @@ import { useState } from "react";
 import Navbar, { AwwwardsBadge } from "./components/Navbar";
 import PassModal from "./components/PassModal";
 import { useVisitorPass } from "./hooks/useVisitorPass";
+import Community from "./sections/Community";
 import Hero from "./sections/Hero";
 import Values from "./sections/Values";
 import Work from "./sections/Work";
@@ -41,6 +42,7 @@ function App() {
             />
             <Work onNavigate={handleNavigate} onHeightChange={setWorkHeight} />
             <Values inkConfig={visitorPass.inkConfig} />
+            <Community onNavigate={handleNavigate} />
           </div>
         </div>
       </div>
