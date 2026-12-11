@@ -3,6 +3,7 @@ import Navbar, { AwwwardsBadge } from "./components/Navbar";
 import PassModal from "./components/PassModal";
 import { useVisitorPass } from "./hooks/useVisitorPass";
 import Hero from "./sections/Hero";
+import Values from "./sections/Values";
 import Work from "./sections/Work";
 
 function App() {
@@ -39,6 +40,7 @@ function App() {
               onPullChange={setPullPx}
             />
             <Work onNavigate={handleNavigate} onHeightChange={setWorkHeight} />
+            <Values inkConfig={visitorPass.inkConfig} />
           </div>
         </div>
       </div>

@@ -1,0 +1,132 @@
+.manifesto-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  overflow-y: auto;
+  padding: 56px var(--page-gutter);
+  background: var(--palette-blue);
+  animation: manifesto-fade 240ms var(--ease-move) both;
+}
+
+.manifesto-sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+.manifesto-close {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--palette-b0);
+  color: var(--palette-b100);
+  box-shadow: var(--glass-outer-shadow);
+  cursor: pointer;
+}
+
+.manifesto-card {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 56px 48px;
+  border-radius: 28px;
+  background: var(--palette-b0);
+  color: var(--palette-b100);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.18);
+  animation: manifesto-rise 420ms var(--ease-move) both;
+}
+
+.manifesto-card h2 {
+  margin: 0 0 28px;
+  font-family: var(--font-site-highlight);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1.05;
+}
+
+.manifesto-card p {
+  margin: 0 0 20px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--palette-b80);
+  text-wrap: pretty;
+}
+
+.manifesto-dot-mark {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  margin: 12px 0 20px;
+  border-radius: 4px;
+  background:
+    repeating-conic-gradient(var(--palette-blue) 0% 25%, var(--palette-blue-light) 0% 50%) 0 0 / 8px 8px;
+}
+
+.manifesto-cut {
+  margin: 0 0 18px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--palette-b100);
+}
+
+.manifesto-quote {
+  margin: 28px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  font-family: var(--font-site-highlight);
+  font-style: italic;
+  font-size: 22px;
+  color: var(--palette-b100);
+}
+
+.manifesto-quote cite {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-site);
+  font-style: normal;
+  font-size: 13px;
+  color: var(--palette-b60);
+}
+
+@keyframes manifesto-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes manifesto-rise {
+  from {
+    opacity: 0;
+    transform: translateY(48px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@container frame (max-width: 809.98px) {
+  .manifesto-card {
+    padding: 36px 24px;
+    border-radius: 22px;
+  }
+
+  .manifesto-card p {
+    font-size: 16px;
+  }
+}
