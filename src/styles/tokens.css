@@ -1,0 +1,131 @@
+:root {
+  /* Palette */
+  --palette-b0: #ffffff;
+  --palette-b10: #f8f8f8;
+  --palette-b20: #cacaca;
+  --palette-b40: #9b9b9b;
+  --palette-b60: #646464;
+  --palette-b80: #333333;
+  --palette-b100: #000000;
+
+  --palette-yellow: #ffaa00;
+  --palette-yellow-light: #ccbb77;
+  --palette-orange: #ff9900;
+  --palette-orange-light: #ffbb66;
+  --palette-brown: #883300;
+  --palette-brown-light: #ee8866;
+  --palette-red: #ff4433;
+  --palette-red-light: #ff8899;
+  --palette-pink: #ff44aa;
+  --palette-pink-light: #ff88cc;
+  --palette-purple: #8800ff;
+  --palette-purple-light: #bb33ff;
+  --palette-blue: #00aaff;
+  --palette-blue-light: #77ccff;
+  --palette-teal: #22cccc;
+  --palette-teal-light: #669999;
+  --palette-green: #44cc88;
+  --palette-green-light: #88ccaa;
+
+  --raw-blue: #00aaff;
+  --raw-blue-light: #77ccff;
+
+  /* Typography */
+  --font-site: "Geist Variable", "Geist", -apple-system, system-ui, sans-serif;
+  --font-site-highlight: "TRJN DaVinci", "Newsreader", Georgia, serif;
+  --font-brand: "Geist Variable", "Geist", -apple-system, system-ui, sans-serif;
+  --font-brand-mono: "Geist Mono", ui-monospace, monospace;
+  --font-sans: var(--font-site);
+
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-md: 13px;
+  --font-size-base: 14px;
+  --font-size-body: 15px;
+  --font-size-lg: 16px;
+  --font-size-xl: 20px;
+  --font-size-xxl: 24px;
+  --font-size-display: 32px;
+
+  /* Spacing & Controls */
+  --spacing-xxs: 2px;
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 10px;
+  --spacing-lg: 15px;
+  --spacing-xl: 20px;
+  --spacing-xxl: 28px;
+
+  --control-2xs: 20px;
+  --control-xs: 24px;
+  --control-sm: 28px;
+  --control-md: 32px;
+  --control-lg: 36px;
+
+  /* Radii */
+  --radius-control-2xs: 4px;
+  --radius-control-xs: 6px;
+  --radius-control-sm: 8px;
+  --radius-control-md: 10px;
+  --radius-control-lg: 12px;
+  --radius-control: var(--radius-control-sm);
+  --radius-surface: 12px;
+  --radius-card: 16px;
+  --radius-round: 999px;
+
+  /* Motion */
+  --ease-move: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-quick: 160ms;
+  --motion-standard: 220ms;
+  --motion-calm: 320ms;
+  --motion-slow: 420ms;
+  --hover-in: 90ms;
+  --hover-out: 140ms;
+
+  /* Page Grid & Fluid Type */
+  --page-margin: clamp(20px, 6.1cqi, 88px);
+  --page-max: 1264px;
+  --page-gutter: max(var(--page-margin), (100cqi - var(--page-max)) / 2);
+  --type-display: clamp(44px, 8.2cqi + 18px, 132px);
+  --type-title: clamp(56px, 7cqi + 4px, 112px);
+  --type-statement: clamp(36px, 2.8cqi + 20px, 64px);
+  --screen: max(640px, 100svh);
+
+  /* Surfaces & Shadows */
+  --card-background: rgba(0, 0, 0, 0.03);
+  --card-background-filled: #f1f1f1;
+  --card-background-hover: rgba(0, 0, 0, 0.06);
+  --input-background: #f6f6f6;
+  --input-placeholder: rgba(0, 0, 0, 0.35);
+  --tab-default: rgba(0, 0, 0, 0.05);
+  --tab-hover: rgba(0, 0, 0, 0.03);
+  --tab-active: rgba(0, 0, 0, 0.065);
+  --glass-background: rgba(0, 0, 0, 0.03);
+  --glass-outer-shadow: 0px 3px 12px rgba(118, 118, 118, 0.16);
+  --glass-outer-shadow-small: 0px 2px 6px rgba(118, 118, 118, 0.16);
+  --glass-shadow: inset 1.5px 1.5px 0.5px -1.2px rgba(255, 255, 255, 0.9),
+    inset -1.5px -1.5px 0.5px -1.2px rgba(255, 255, 255, 0.9),
+    inset 0 0 2px 0.5px rgba(255, 255, 255, 0.75);
+  --line-faded: rgba(0, 0, 0, 0.08);
+}
+
+/* Ink themes toggled by Visitor Pass */
+html[data-ink="orange"] {
+  --palette-blue: #ff9900;
+  --palette-blue-light: #ffbb66;
+}
+
+html[data-ink="pink"] {
+  --palette-blue: #ff44aa;
+  --palette-blue-light: #ff88cc;
+}
+
+html[data-ink="green"] {
+  --palette-blue: #44cc88;
+  --palette-blue-light: #88ccaa;
+}
+
+html[data-ink="purple"] {
+  --palette-blue: #8800ff;
+  --palette-blue-light: #bb33ff;
+}

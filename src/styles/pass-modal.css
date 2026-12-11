@@ -1,0 +1,250 @@
+.pass-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 24px var(--page-gutter);
+  overflow-y: auto;
+  background: var(--palette-b0);
+  animation: pass-modal-fade 240ms var(--ease-move) both;
+}
+
+.pass-dialog-sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+.pass-dialog-close {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--palette-b0);
+  color: var(--palette-b100);
+  box-shadow: var(--glass-outer-shadow);
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+
+.pass-dialog-close:hover {
+  transform: scale(1.06);
+}
+
+.pass-dialog-close:active {
+  transform: scale(0.94);
+}
+
+.pass-dialog-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: auto minmax(280px, 360px);
+  align-items: center;
+  gap: 48px;
+  max-width: 820px;
+  width: 100%;
+  justify-content: center;
+}
+
+.pass-dialog-ticket-wrap {
+  perspective: 900px;
+  display: flex;
+  justify-content: center;
+}
+
+.pass-dialog-tilt {
+  transition: transform 180ms var(--ease-move);
+  transform-style: preserve-3d;
+  animation: pass-card-arrive 420ms var(--ease-move) both;
+}
+
+.pass-dialog-panel {
+  display: grid;
+  gap: 20px;
+  padding: 28px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.12), inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+.pass-dialog-panel header h2 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.pass-dialog-panel header p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--palette-b60);
+}
+
+.pass-dialog-field {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pass-dialog-field-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--palette-b60);
+}
+
+.pass-dialog-input {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-control-md);
+  background: var(--input-background);
+  color: var(--palette-b100);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+  outline: none;
+}
+
+.pass-dialog-input:focus {
+  box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, 0.24);
+}
+
+.pass-dialog-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pass-dialog-chip {
+  padding: 6px 11px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--tab-default);
+  color: var(--palette-b80);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 120ms ease-out, color 120ms ease-out;
+}
+
+.pass-dialog-chip[aria-checked="true"] {
+  background: var(--palette-b100);
+  color: var(--palette-b0);
+}
+
+.pass-dialog-inks {
+  display: flex;
+  gap: 10px;
+}
+
+.pass-dialog-swatch {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+}
+
+.pass-dialog-swatch input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.pass-dialog-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--swatch);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+  transition: transform 120ms ease-out;
+}
+
+.pass-dialog-swatch input:checked + .pass-dialog-dot {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--palette-b100);
+}
+
+.pass-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.pass-dialog-btn-primary {
+  flex: 1;
+  min-width: 140px;
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--palette-b100);
+  color: var(--palette-b0);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.pass-dialog-btn-secondary {
+  height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--tab-default);
+  color: var(--palette-b100);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+@keyframes pass-modal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pass-card-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@container frame (max-width: 809.98px) {
+  .pass-dialog-inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-top: 32px;
+  }
+
+  .pass-dialog-ticket-wrap {
+    transform: scale(0.84);
+    transform-origin: center;
+    margin: -36px 0;
+  }
+}

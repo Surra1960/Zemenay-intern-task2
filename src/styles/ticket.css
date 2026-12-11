@@ -1,0 +1,131 @@
+.ticket-card {
+  --pass-deep: var(--raw-blue, var(--palette-blue));
+  --pass-mid: color-mix(in srgb, var(--pass-deep) 42%, var(--palette-b0));
+  --pass-pale: var(--palette-b0);
+
+  position: relative;
+  display: block;
+  width: 360px;
+  height: 584px;
+  color: var(--palette-b100);
+  font-family: var(--font-site);
+  text-align: left;
+  user-select: none;
+  filter: drop-shadow(0 18px 42px rgba(0, 0, 0, 0.14));
+}
+
+.ticket-card .paper {
+  position: absolute;
+  inset: 0;
+  background: var(--palette-b0);
+  border-radius: 0 0 8px 8px;
+  /* Perforated top sawtooth edge + perforated tear line at 476px */
+  -webkit-mask-image:
+    radial-gradient(circle at 6px 0, transparent 3.5px, #000 3.6px),
+    radial-gradient(circle at 6px 476px, transparent 3.5px, #000 3.6px),
+    linear-gradient(#000, #000);
+  -webkit-mask-size: 12px 10px, 12px 10px, 100% 100%;
+  -webkit-mask-position: 0 0, 0 471px, 0 0;
+  -webkit-mask-repeat: repeat-x, repeat-x, no-repeat;
+  -webkit-mask-composite: intersect;
+  mask-image:
+    radial-gradient(circle at 6px 0, transparent 3.5px, #000 3.6px),
+    radial-gradient(circle at 6px 476px, transparent 3.5px, #000 3.6px),
+    linear-gradient(#000, #000);
+  mask-size: 12px 10px, 12px 10px, 100% 100%;
+  mask-position: 0 0, 0 471px, 0 0;
+  mask-repeat: repeat-x, repeat-x, no-repeat;
+  mask-composite: intersect;
+}
+
+.ticket-card .head {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.ticket-card .number {
+  font-variant-numeric: tabular-nums;
+}
+
+.ticket-card .sky {
+  position: absolute;
+  top: 50px;
+  left: 20px;
+  width: 320px;
+  height: 320px;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.ticket-card .holder {
+  position: absolute;
+  top: 388px;
+  left: 20px;
+  right: 20px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ticket-card .holder.empty {
+  color: rgba(0, 0, 0, 0.35);
+}
+
+.ticket-card .meaning {
+  position: absolute;
+  top: 418px;
+  left: 20px;
+  right: 20px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--palette-b60);
+}
+
+.ticket-card .facts {
+  position: absolute;
+  top: 492px;
+  left: 20px;
+  right: 20px;
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  row-gap: 6px;
+  column-gap: 12px;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.ticket-card .label {
+  color: var(--palette-b60);
+}
+
+.ticket-card .value {
+  color: var(--palette-b100);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.ticket-card .value.id {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-brand-mono);
+  font-size: 11px;
+}
+
+.ticket-card .strip {
+  width: 96px;
+  height: 12px;
+  image-rendering: pixelated;
+}

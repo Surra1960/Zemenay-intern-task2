@@ -1,0 +1,85 @@
+@import "./tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--palette-b0);
+  color: var(--palette-b100);
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: var(--font-site);
+  font-size: var(--font-size-base);
+  line-height: 1.5em;
+  font-feature-settings: "liga", "kern";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.app-appearance {
+  --sky-deep: var(--palette-blue);
+  --sky-mid: var(--palette-blue-light);
+  --sky-pale: var(--palette-b0);
+  container: frame / inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--palette-b0);
+}
+
+.site-card {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+[data-stage="true"] {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: clip;
+  outline: none;
+}
+
+[data-stage="true"] [id] {
+  scroll-margin-top: var(--spacing-xl);
+}
+
+.landing-wrapper {
+  --screen: max(640px, 100svh);
+  position: relative;
+  overflow-x: clip;
+  background: var(--palette-b0);
+}
+
+.landing-wrapper .block {
+  position: relative;
+}
+
+.landing-wrapper .screen {
+  height: var(--screen);
+}
