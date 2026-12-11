@@ -1,0 +1,127 @@
+.notes-page {
+  min-height: 100%;
+  background: var(--palette-b0);
+  padding: 112px var(--page-gutter) 96px;
+}
+
+.notes-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.notes-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.notes-filter-btn {
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--palette-b10);
+  color: var(--palette-b60);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.notes-filter-btn[aria-checked="true"] {
+  background: var(--palette-b100);
+  color: var(--palette-b0);
+}
+
+.notes-random-btn {
+  height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--palette-b100);
+  color: var(--palette-b0);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notes-grid-link {
+  display: grid;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 140ms var(--ease-move);
+}
+
+.notes-grid-link:hover {
+  transform: translateY(-4px);
+}
+
+.notes-grid-link .stamp-card {
+  width: 100%;
+}
+
+.notes-grid-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--palette-b100);
+}
+
+.note-detail-page {
+  min-height: 100%;
+  background: var(--palette-b0);
+  padding: 120px var(--page-gutter) 96px;
+}
+
+.note-detail-article {
+  max-width: 640px;
+  margin: 0 auto;
+  display: grid;
+  gap: 20px;
+}
+
+.note-detail-back {
+  font-size: 14px;
+  color: var(--palette-b60);
+  text-decoration: none;
+}
+
+.note-detail-article h1 {
+  margin: 0;
+  font-family: var(--font-site-highlight);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 44px;
+  line-height: 1.08;
+}
+
+.note-detail-article p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--palette-b80);
+}
+
+@container frame (max-width: 1199.98px) {
+  .notes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container frame (max-width: 809.98px) {
+  .notes-grid {
+    grid-template-columns: 1fr;
+  }
+}

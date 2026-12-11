@@ -1,0 +1,131 @@
+.play-page {
+  position: relative;
+  min-height: 100%;
+  background: var(--palette-b0);
+  padding: 96px var(--page-gutter) 120px;
+}
+
+.play-wall-stage {
+  position: relative;
+  min-height: 76vh;
+  cursor: grab;
+  user-select: none;
+  outline: none;
+  overflow: hidden;
+}
+
+.play-wall-stage:active {
+  cursor: grabbing;
+}
+
+.play-wall-canvas {
+  transition: transform 140ms ease-out;
+}
+
+.play-mix-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 12px 0;
+  list-style: none;
+}
+
+.play-mix-item {
+  display: grid;
+  gap: 8px;
+}
+
+.play-mix-card {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.play-mix-thumb {
+  aspect-ratio: 1.5;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line-faded);
+  transition: transform 140ms var(--ease-move);
+}
+
+.play-mix-card:hover .play-mix-thumb {
+  transform: scale(1.02);
+}
+
+.play-mix-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.play-mix-title {
+  font-weight: 500;
+  color: var(--palette-b100);
+}
+
+.play-mix-kind {
+  font-size: 11px;
+  color: var(--palette-b60);
+}
+
+.play-sort-groups {
+  display: grid;
+  gap: 36px;
+}
+
+.play-sort-group h2 {
+  margin: 0 0 14px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.play-layout-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(248, 248, 248, 0.92);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--glass-outer-shadow), var(--glass-shadow);
+}
+
+.play-layout-btn {
+  height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--palette-b60);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.play-layout-btn[aria-pressed="true"] {
+  background: var(--palette-b100);
+  color: var(--palette-b0);
+}
+
+.play-layout-dot {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 999px;
+  background:
+    repeating-conic-gradient(var(--palette-blue) 0% 25%, var(--palette-blue-light) 0% 50%) 0 0 / 10px 10px;
+  cursor: pointer;
+}

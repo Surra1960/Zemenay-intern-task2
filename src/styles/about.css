@@ -1,0 +1,196 @@
+.about-page {
+  min-height: 100%;
+  background: var(--palette-b0);
+  padding: 120px var(--page-gutter) 96px;
+}
+
+.about-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+}
+
+.about-left h1 {
+  margin: 0 0 20px;
+  font-family: var(--font-site-highlight);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1.15;
+}
+
+.about-left p,
+.about-left ul {
+  margin: 0 0 18px;
+  max-width: 44ch;
+  color: var(--palette-b60);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.about-left strong {
+  color: var(--palette-b100);
+}
+
+.about-left ul {
+  padding-left: 18px;
+}
+
+.about-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.about-social-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--palette-b10);
+  color: var(--palette-b100);
+  text-decoration: none;
+}
+
+.about-right {
+  display: grid;
+  gap: 24px;
+}
+
+.about-tabs {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.about-tab-btn {
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--palette-b60);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.about-tab-btn[aria-selected="true"] {
+  background: var(--palette-b10);
+  color: var(--palette-b100);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+.about-tab-panel {
+  display: grid;
+  gap: 10px;
+}
+
+.about-quote-card,
+.about-exp-card {
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--palette-b10);
+  display: grid;
+  gap: 6px;
+}
+
+.about-quote-who {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--palette-b100);
+}
+
+.about-quote-who span {
+  font-weight: 400;
+  color: var(--palette-b60);
+}
+
+.about-quote-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--palette-b80);
+}
+
+.about-tools-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.about-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 64px;
+}
+
+.about-bento-card {
+  padding: 28px;
+  min-height: 360px;
+  border-radius: 28px;
+  background: var(--palette-b10);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.about-sticky-note {
+  padding: 18px;
+  max-width: 220px;
+  border-radius: 4px;
+  background: #ffe066;
+  color: #111;
+  font-family: var(--font-site-highlight);
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.25;
+  transform: rotate(-3deg);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+.about-award-cube-wrap {
+  perspective: 600px;
+  margin: auto 0;
+}
+
+.about-award-cube {
+  width: 112px;
+  height: 112px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #252525, #0e0e0e);
+  color: #ff4433;
+  display: grid;
+  place-items: center;
+  font-size: 40px;
+  font-weight: 800;
+  box-shadow: 12px 16px 32px rgba(0, 0, 0, 0.2);
+  transform: rotateX(18deg) rotateY(-24deg);
+  transition: transform 320ms var(--ease-move);
+}
+
+.about-award-cube:hover {
+  transform: rotateX(6deg) rotateY(16deg);
+}
+
+.about-card-caption {
+  font-size: 13px;
+  color: var(--palette-b60);
+}
+
+@container frame (max-width: 1199.98px) {
+  .about-top {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .about-cards {
+    grid-template-columns: 1fr;
+  }
+}

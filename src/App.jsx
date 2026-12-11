@@ -1,64 +1,90 @@
 import { useState } from "react";
 import Navbar, { AwwwardsBadge } from "./components/Navbar";
 import PassModal from "./components/PassModal";
+import { useRouter } from "./hooks/useRouter";
 import { useVisitorPass } from "./hooks/useVisitorPass";
-import Community from "./sections/Community";
-import Footer from "./sections/Footer";
-import Hero from "./sections/Hero";
-import SmallTalk from "./sections/SmallTalk";
-import Values from "./sections/Values";
-import Work from "./sections/Work";
-import Writing from "./sections/Writing";
+import AboutPage from "./pages/AboutPage";
+import HomePage from "./pages/HomePage";
+import NotFoundPage from "./pages/NotFoundPage";
+import NoteDetailPage from "./pages/NoteDetailPage";
+import NotesPage from "./pages/NotesPage";
+import PlayPage from "./pages/PlayPage";
+import WorkDetailPage from "./pages/WorkDetailPage";
 
 function App() {
+  const { pathname, navigate } = useRouter();
   const visitorPass = useVisitorPass();
-  const [passOpen, setPassOpen] = useState(false);
-  const [pullPx, setPullPx] = useState(104);
-  const [workHeight, setWorkHeight] = useState(1793);
+  const [passOpen, setPassOpen] = useState(() => pathname.startsWith("/pass/"));
 
-  const handleNavigate = (href) => {
-    const stage = document.querySelector('[data-stage="true"]');
-    if (href === "/#work") {
-      document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
-      return;
+  const renderRoute = () => {
+    if (pathname === "/" || pathname.startsWith("/pass/")) {
+      return (
+        <HomePage
+          visitorPass={visitorPass}
+          onOpenPass={() => setPassOpen(true)}
+          onNavigate={navigate}
+        />
+      );
     }
-    if (href === "/") {
-      stage?.scrollTo({ top: 0, behavior: "smooth" });
+
+    if (pathname === "/play") {
+      return <PlayPage />;
     }
+
+    if (pathname === "/about") {
+      return (
+        <AboutPage
+          onNavigate={navigate}
+          inkConfig={visitorPass.inkConfig}
+        />
+      );
+    }
+
+    if (pathname === "/notes") {
+      return (
+        <NotesPage
+          onNavigate={navigate}
+          inkConfig={visitorPass.inkConfig}
+        />
+      );
+    }
+
+    if (pathname.startsWith("/notes/")) {
+      const slug = pathname.replace("/notes/", "");
+      return (
+        <NoteDetailPage
+          slug={slug}
+          onNavigate={navigate}
+          inkConfig={visitorPass.inkConfig}
+        />
+      );
+    }
+
+    if (pathname.startsWith("/work/")) {
+      const slug = pathname.replace("/work/", "");
+      return (
+        <WorkDetailPage
+          slug={slug}
+          onNavigate={navigate}
+          inkConfig={visitorPass.inkConfig}
+        />
+      );
+    }
+
+    return <NotFoundPage onNavigate={navigate} />;
   };
 
   return (
     <div className="app-appearance" data-appearance="light">
       <div className="site-card" data-site-card="0">
         <div tabIndex={-1} data-stage="true">
-          <div
-            className="landing-wrapper"
-            style={{
-              "--work": `${workHeight}px`,
-              "--pull": `${pullPx}px`,
-            }}
-          >
-            <Hero
-              visitorPass={visitorPass}
-              onOpenPass={() => setPassOpen(true)}
-              onPullChange={setPullPx}
-            />
-            <Work onNavigate={handleNavigate} onHeightChange={setWorkHeight} />
-            <Values inkConfig={visitorPass.inkConfig} />
-            <Community onNavigate={handleNavigate} />
-            <Writing onNavigate={handleNavigate} />
-            <SmallTalk inkConfig={visitorPass.inkConfig} />
-            <Footer
-              onNavigate={handleNavigate}
-              inkConfig={visitorPass.inkConfig}
-            />
-          </div>
+          {renderRoute()}
         </div>
       </div>
 
       <Navbar
-        currentPath="/"
-        onNavigate={handleNavigate}
+        currentPath={pathname}
+        onNavigate={navigate}
         inkConfig={visitorPass.inkConfig}
       />
       <AwwwardsBadge />
