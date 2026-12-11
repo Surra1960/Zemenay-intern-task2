@@ -3,22 +3,21 @@ import Navbar, { AwwwardsBadge } from "./components/Navbar";
 import PassModal from "./components/PassModal";
 import { useVisitorPass } from "./hooks/useVisitorPass";
 import Hero from "./sections/Hero";
+import Work from "./sections/Work";
 
 function App() {
   const visitorPass = useVisitorPass();
   const [passOpen, setPassOpen] = useState(false);
   const [pullPx, setPullPx] = useState(104);
+  const [workHeight, setWorkHeight] = useState(1793);
 
   const handleNavigate = (href) => {
-    if (href === "/" || href === "/#work") {
-      const stage = document.querySelector('[data-stage="true"]');
-      if (href === "/#work") {
-        const workEl = document.getElementById("work");
-        if (workEl) {
-          workEl.scrollIntoView({ behavior: "smooth" });
-          return;
-        }
-      }
+    const stage = document.querySelector('[data-stage="true"]');
+    if (href === "/#work") {
+      document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    if (href === "/") {
       stage?.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
@@ -30,6 +29,7 @@ function App() {
           <div
             className="landing-wrapper"
             style={{
+              "--work": `${workHeight}px`,
               "--pull": `${pullPx}px`,
             }}
           >
@@ -38,6 +38,7 @@ function App() {
               onOpenPass={() => setPassOpen(true)}
               onPullChange={setPullPx}
             />
+            <Work onNavigate={handleNavigate} onHeightChange={setWorkHeight} />
           </div>
         </div>
       </div>
