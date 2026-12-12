@@ -166,7 +166,10 @@ export default function Footer({ onNavigate, inkConfig }) {
           </ul>
         </div>
 
-        <HorseStripedCanvas deep={inkConfig?.deep || "#00AAFF"} />
+        <HorseStripedCanvas
+          deep={inkConfig?.deep || "#00AAFF"}
+          mid={inkConfig?.mid || "#77CCFF"}
+        />
       </footer>
     </div>
   );
