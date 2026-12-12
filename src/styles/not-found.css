@@ -1,0 +1,118 @@
+.not-found-section {
+  position: relative;
+  min-height: 100%;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  justify-items: center;
+  padding: 96px var(--page-gutter) 56px;
+  background: var(--palette-blue);
+  color: #ffffff;
+  overflow: hidden;
+  text-align: center;
+}
+
+.not-found-globe-stage {
+  position: relative;
+  width: min(540px, 92vw);
+  height: min(440px, 56vh);
+  display: grid;
+  place-items: center;
+}
+
+.not-found-pin {
+  position: absolute;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #000000;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+}
+
+.not-found-track {
+  position: absolute;
+  top: 4%;
+  left: -14%;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #000000;
+  text-align: left;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  cursor: pointer;
+}
+
+.not-found-track-disc {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: conic-gradient(#222, #666, #111, #555, #222);
+}
+
+.not-found-track-disc.playing {
+  animation: not-found-spin 2.4s linear infinite;
+}
+
+.not-found-track-meta {
+  display: grid;
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.not-found-track-meta span {
+  color: var(--palette-b60);
+  font-size: 11px;
+}
+
+.not-found-copy {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+
+.not-found-copy h1 {
+  margin: 0;
+  font-size: clamp(28px, 4cqi, 48px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.not-found-copy p {
+  margin: 0 0 8px;
+  font-size: 16px;
+  opacity: 0.9;
+}
+
+.not-found-home {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--palette-b100);
+  color: var(--palette-b0);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+@keyframes not-found-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

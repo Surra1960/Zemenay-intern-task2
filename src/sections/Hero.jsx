@@ -193,28 +193,20 @@ export default function Hero({ visitorPass, onOpenPass, onPullChange }) {
       const bioRect = bioRef.current?.getBoundingClientRect();
       const stickyRect = stickyEl.getBoundingClientRect();
 
-      const clearPaddingX = 36 * dpr;
-      const clearPaddingY = 24 * dpr;
-
-      const isInsideTextHalo = (px, py) => {
-        const cx = px + cell * 0.5;
-        const cy = py + cell * 0.5;
-        if (titleRect) {
-          const left = (titleRect.left - stickyRect.left) * dpr - clearPaddingX;
-          const right = (titleRect.right - stickyRect.left) * dpr + clearPaddingX;
-          const top = (titleRect.top - stickyRect.top) * dpr - clearPaddingY;
-          const bottom = (titleRect.bottom - stickyRect.top) * dpr + clearPaddingY;
-          if (cx >= left && cx <= right && cy >= top && cy <= bottom) return true;
-        }
-        if (bioRect) {
-          const left = (bioRect.left - stickyRect.left) * dpr - clearPaddingX * 0.7;
-          const right = (bioRect.right - stickyRect.left) * dpr + clearPaddingX * 0.7;
-          const top = (bioRect.top - stickyRect.top) * dpr - clearPaddingY * 0.6;
-          const bottom = (bioRect.bottom - stickyRect.top) * dpr + clearPaddingY * 0.6;
-          if (cx >= left && cx <= right && cy >= top && cy <= bottom) return true;
-        }
-        return false;
-      };
+      // Compute smooth elliptical text clearing so clouds hug corners organically
+      const textCenterX = stickyRect.width * 0.5 * dpr;
+      const textCenterY =
+        (titleRect && bioRect
+          ? ((titleRect.top + bioRect.bottom) * 0.5 - stickyRect.top)
+          : stickyRect.height * 0.46) * dpr;
+      const haloRx = Math.max(
+        w * 0.36 * dpr,
+        (titleRect ? titleRect.width * 0.42 : 280) * dpr
+      );
+      const haloRy = Math.max(
+        h * 0.24 * dpr,
+        (titleRect && bioRect ? (bioRect.bottom - titleRect.top) * 0.68 : 190) * dpr
+      );
 
       if (skyVisibility > 0.01) {
         const peekPx = HERO_TIMING.peek * dpr;
@@ -222,17 +214,23 @@ export default function Hero({ visitorPass, onOpenPass, onPullChange }) {
           for (let x = 0; x < cols; x += 1) {
             const px = x * cell;
             const py = y * cell;
-            if (isInsideTextHalo(px, py)) continue;
+            const cx = px + cell * 0.5;
+            const cy = py + cell * 0.5;
+
+            const dx = (cx - textCenterX) / haloRx;
+            const dy = (cy - textCenterY) / haloRy;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < 0.85) continue;
 
             const nx = x / Math.max(1, cols);
             const ny = y / Math.max(1, rows);
-            const edgeTop = Math.max(0, 1 - ny * 4.2);
+            const edgeTop = Math.max(0, 1 - ny * 4.5);
             const edgeBottom = Math.max(
               0,
-              1 - Math.max(0, (targetH - peekPx - py) / (targetH * 0.28))
+              1 - Math.max(0, (targetH - peekPx - py) / (targetH * 0.25))
             );
-            const edgeSides = Math.max(0, 1 - Math.min(nx, 1 - nx) * 5.2);
-            const borderMask = Math.max(edgeTop, edgeBottom * 0.9, edgeSides * 0.75);
+            const edgeSides = Math.max(0, 1 - Math.min(nx, 1 - nx) * 7.5);
+            const borderMask = Math.max(edgeTop, edgeBottom * 0.88, edgeSides * 0.65);
 
             const drift = reducedMotion ? 0 : frameSeedOffset;
             const wave =
@@ -241,13 +239,16 @@ export default function Hero({ visitorPass, onOpenPass, onPullChange }) {
                 1.5) /
               3;
             const noise = baseNoise[(y * 131 + x * 17) % baseNoise.length];
-            const score = borderMask * 0.72 + wave * 0.35 + noise * 0.18 - (1 - skyVisibility) * 1.15;
+            const haloFade = clamp((distSq - 0.85) * 1.4, 0, 1);
+            const score =
+              (borderMask * 0.72 + wave * 0.34 + noise * 0.16) * haloFade -
+              (1 - skyVisibility) * 1.15;
 
             let tone = 0;
-            if (score > 0.85) tone = 4;
-            else if (score > 0.68) tone = 3;
-            else if (score > 0.52) tone = 2;
-            else if (score > 0.38) tone = 1;
+            if (score > 0.82) tone = 4;
+            else if (score > 0.66) tone = 3;
+            else if (score > 0.50) tone = 2;
+            else if (score > 0.36) tone = 1;
 
             if (tone > 0) {
               fillDitherCell(ctx, px, py, cell, tone, deep, mid, pale);
@@ -454,15 +455,13 @@ export default function Hero({ visitorPass, onOpenPass, onPullChange }) {
                   className="title"
                   aria-label={HERO_COPY.ariaLabel}
                 >
-                  {!visitorPass.pass.kept && (
-                    <span className="before" aria-hidden="true">
-                      {HERO_COPY.beforeWords.map((word, index) => (
-                        <Word key={word} index={index}>
-                          {word}
-                        </Word>
-                      ))}
-                    </span>
-                  )}
+                  <span className="before" aria-hidden="true">
+                    {HERO_COPY.beforeWords.map((word, index) => (
+                      <Word key={word} index={index}>
+                        {word}
+                      </Word>
+                    ))}
+                  </span>
 
                   <span className="after" aria-hidden="true">
                     <Word index={0}>{HERO_COPY.afterLead}</Word>

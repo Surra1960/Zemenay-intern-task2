@@ -9,20 +9,33 @@ import NotFoundPage from "./pages/NotFoundPage";
 import NoteDetailPage from "./pages/NoteDetailPage";
 import NotesPage from "./pages/NotesPage";
 import PlayPage from "./pages/PlayPage";
+import SharedPassPage from "./pages/SharedPassPage";
 import WorkDetailPage from "./pages/WorkDetailPage";
 
 function App() {
-  const { pathname, navigate } = useRouter();
+  const { pathname, search, navigate } = useRouter();
   const visitorPass = useVisitorPass();
-  const [passOpen, setPassOpen] = useState(() => pathname.startsWith("/pass/"));
+  const [passOpen, setPassOpen] = useState(false);
 
   const renderRoute = () => {
-    if (pathname === "/" || pathname.startsWith("/pass/")) {
+    if (pathname === "/") {
       return (
         <HomePage
           visitorPass={visitorPass}
           onOpenPass={() => setPassOpen(true)}
           onNavigate={navigate}
+        />
+      );
+    }
+
+    if (pathname.startsWith("/pass/")) {
+      return (
+        <SharedPassPage
+          key={`${pathname}${search}`}
+          pathname={pathname}
+          search={search}
+          onNavigate={navigate}
+          inkConfig={visitorPass.inkConfig}
         />
       );
     }
@@ -71,7 +84,12 @@ function App() {
       );
     }
 
-    return <NotFoundPage onNavigate={navigate} />;
+    return (
+      <NotFoundPage
+        onNavigate={navigate}
+        inkConfig={visitorPass.inkConfig}
+      />
+    );
   };
 
   return (
@@ -92,6 +110,8 @@ function App() {
       <PassModal
         isOpen={passOpen}
         onClose={() => setPassOpen(false)}
+        onNavigate={navigate}
+        onEnsurePass={visitorPass.requestVisitorRecord}
         pass={visitorPass.pass}
         inkConfig={visitorPass.inkConfig}
         formattedNumber={visitorPass.formattedNumber}

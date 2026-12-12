@@ -7,6 +7,8 @@ import "../styles/pass-modal.css";
 export default function PassModal({
   isOpen,
   onClose,
+  onNavigate,
+  onEnsurePass,
   pass,
   inkConfig,
   formattedNumber,
@@ -18,10 +20,12 @@ export default function PassModal({
 }) {
   const skyRef = useRef(null);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
-  const [copied, setCopied] = useState(false);
+  const [shareState, setShareState] = useState("idle"); // idle | copying | copied | error
+  const [lastShareUrl, setLastShareUrl] = useState("");
 
   useEffect(() => {
     if (!isOpen) return undefined;
+    onEnsurePass?.();
     const renderSky = () => {
       drawModalSkyCanvas(skyRef.current, {
         seed: 77,
@@ -34,7 +38,7 @@ export default function PassModal({
     renderSky();
     window.addEventListener("resize", renderSky);
     return () => window.removeEventListener("resize", renderSky);
-  }, [isOpen, inkConfig]);
+  }, [isOpen, inkConfig, onEnsurePass]);
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -47,6 +51,12 @@ export default function PassModal({
 
   if (!isOpen) return null;
 
+  const handleFieldUpdate = (patch, options) => {
+    setLastShareUrl("");
+    if (shareState !== "idle") setShareState("idle");
+    onUpdatePass(patch, options);
+  };
+
   const handleMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
@@ -55,13 +65,19 @@ export default function PassModal({
   };
 
   const handleCopy = async () => {
-    const url = buildShareUrl();
+    setShareState("copying");
     try {
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
+      const url = await buildShareUrl();
+      setLastShareUrl(url);
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url).catch(() => {});
+      }
+      setShareState("copied");
+      window.setTimeout(() => setShareState("idle"), 2400);
     } catch {
-      setCopied(false);
+      setLastShareUrl("");
+      setShareState("error");
+      window.setTimeout(() => setShareState("idle"), 2600);
     }
   };
 
@@ -133,12 +149,13 @@ export default function PassModal({
             <input
               className="pass-dialog-input"
               type="text"
+              maxLength={48}
               placeholder="Your name"
               autoComplete="name"
               spellCheck={false}
               dir="auto"
               value={pass.holderName}
-              onChange={(e) => onUpdatePass({ holderName: e.target.value })}
+              onChange={(e) => handleFieldUpdate({ holderName: e.target.value })}
             />
           </label>
 
@@ -161,7 +178,10 @@ export default function PassModal({
                     className="pass-dialog-chip"
                     aria-checked={checked}
                     onClick={() =>
-                      onUpdatePass({ role: checked ? "" : roleItem.id })
+                      handleFieldUpdate(
+                        { role: checked ? "" : roleItem.id },
+                        { immediate: true }
+                      )
                     }
                   >
                     {roleItem.label}
@@ -185,7 +205,9 @@ export default function PassModal({
                     name="pass-ink"
                     aria-label={inkItem.label}
                     checked={pass.ink === inkItem.id}
-                    onChange={() => onUpdatePass({ ink: inkItem.id })}
+                    onChange={() =>
+                      handleFieldUpdate({ ink: inkItem.id }, { immediate: true })
+                    }
                   />
                   <span
                     className="pass-dialog-dot"
@@ -203,11 +225,42 @@ export default function PassModal({
             <button
               type="button"
               className="pass-dialog-btn-secondary"
+              disabled={shareState === "copying"}
               onClick={handleCopy}
             >
-              {copied ? "Link copied" : "Copy link"}
+              {shareState === "copied"
+                ? "Link copied"
+                : shareState === "copying"
+                  ? "Signing…"
+                  : shareState === "error"
+                    ? "Retry share"
+                    : "Share"}
             </button>
           </div>
+          {shareState === "error" && (
+            <p className="pass-dialog-share-error" role="status">
+              Could not sign link. Please try again.
+            </p>
+          )}
+          {lastShareUrl && (
+            <a
+              href={lastShareUrl}
+              className="pass-dialog-share-preview"
+              onClick={(e) => {
+                e.preventDefault();
+                const u = new URL(lastShareUrl, window.location.origin);
+                if (onNavigate) {
+                  onNavigate(`${u.pathname}${u.search}`);
+                } else {
+                  window.history.pushState({}, "", `${u.pathname}${u.search}`);
+                  window.dispatchEvent(new PopStateEvent("popstate"));
+                }
+                onClose();
+              }}
+            >
+              Open shared pass ↗
+            </a>
+          )}
         </form>
       </div>
     </div>

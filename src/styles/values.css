@@ -231,6 +231,21 @@
     margin-top: -160px;
   }
 
+  .values-pin-pl {
+    top: 24%;
+    left: 44%;
+  }
+
+  .values-pin-nl {
+    top: 34%;
+    left: 52%;
+  }
+
+  .values-pin-cal {
+    top: 66%;
+    left: 22%;
+  }
+
   .values-copy {
     grid-template-columns: 1fr;
     gap: 16px;

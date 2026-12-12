@@ -215,6 +215,25 @@
   cursor: pointer;
 }
 
+.pass-dialog-share-error {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: #c62828;
+}
+
+.pass-dialog-share-preview {
+  justify-self: start;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--palette-blue);
+  text-decoration: none;
+}
+
+.pass-dialog-share-preview:hover {
+  text-decoration: underline;
+}
+
 @keyframes pass-modal-fade {
   from {
     opacity: 0;

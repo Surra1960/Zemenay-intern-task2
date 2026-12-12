@@ -27,6 +27,45 @@
   gap: 28px;
 }
 
+.work-detail-company {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--palette-b60);
+}
+
+.work-detail-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  background: var(--palette-b100);
+  color: var(--palette-b0);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.work-like-err {
+  font-size: 12px;
+  color: var(--palette-red);
+}
+
+.work-detail-section h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.work-detail-section p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--palette-b80);
+}
+
 .work-detail-h1 {
   margin: 0;
   font-family: var(--font-site-highlight);

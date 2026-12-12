@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import AskPanel from "../components/AskPanel";
 import { SocialGlyph } from "../components/Icons";
 import { ABOUT_ASK_PILLS } from "../data/faq";
 import { SOCIAL_LINKS } from "../data/site";
 import Footer from "../sections/Footer";
+import { fetchWhere } from "../utils/api";
 import "../styles/about.css";
 
 const TESTIMONIALS = [
@@ -30,6 +31,20 @@ const TOOLS = ["React", "TypeScript", "Vite", "Emotion", "Motion", "Three.js", "
 
 export default function AboutPage({ onNavigate, inkConfig }) {
   const [tab, setTab] = useState("testimonials");
+  const [where, setWhere] = useState({ city: "The Hague", country: "NL" });
+
+  useEffect(() => {
+    let active = true;
+    fetchWhere()
+      .then((res) => {
+        if (!active || !res?.city) return;
+        setWhere({ city: res.city, country: res.country || "" });
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <>
@@ -49,7 +64,10 @@ export default function AboutPage({ onNavigate, inkConfig }) {
               <li>running</li>
               <li>laughing at my own jokes</li>
             </ul>
-            <p>To befriend me, reach out on X, LinkedIn or by email.</p>
+            <p>
+              To befriend me, reach out on X, LinkedIn or by email. I&apos;m in{" "}
+              <strong>{where.city}</strong> right now.
+            </p>
 
             <ul className="about-socials" aria-label="Social links">
               {SOCIAL_LINKS.map((social) => (

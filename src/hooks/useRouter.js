@@ -3,6 +3,12 @@ import { TASTE_NOTES } from "../data/notes";
 import { CASE_STUDIES } from "../data/work";
 
 function getPageTitle(pathname) {
+  if (pathname.startsWith("/pass/")) {
+    const num = pathname.replace("/pass/", "").split("/")[0];
+    return num && Number.isFinite(Number(num))
+      ? `Visitor pass No. ${Number(num).toLocaleString("en-US")}`
+      : "Visitor pass";
+  }
   if (pathname === "/play") return "Play, experiments by Andreas Kruszakin";
   if (pathname === "/about") return "About Andreas Kruszakin";
   if (pathname === "/notes") return "Taste Notes by Andreas Kruszakin";
@@ -20,15 +26,21 @@ function getPageTitle(pathname) {
 }
 
 export function useRouter() {
-  const [pathname, setPathname] = useState(() => window.location.pathname || "/");
+  const [location, setLocation] = useState(() => ({
+    pathname: window.location.pathname || "/",
+    search: window.location.search || "",
+  }));
 
   useEffect(() => {
-    document.title = getPageTitle(pathname);
-  }, [pathname]);
+    document.title = getPageTitle(location.pathname);
+  }, [location.pathname]);
 
   useEffect(() => {
     const onPopState = () => {
-      setPathname(window.location.pathname || "/");
+      setLocation({
+        pathname: window.location.pathname || "/",
+        search: window.location.search || "",
+      });
     };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
@@ -37,13 +49,18 @@ export function useRouter() {
   const navigate = useCallback((rawHref) => {
     const url = new URL(rawHref, window.location.origin);
     const nextPath = url.pathname || "/";
-    const hash = url.hash;
+    const nextSearch = url.search || "";
+    const hash = url.hash || "";
 
-    if (nextPath !== window.location.pathname || hash !== window.location.hash) {
-      window.history.pushState({}, "", nextPath + hash);
+    if (
+      nextPath !== window.location.pathname ||
+      nextSearch !== window.location.search ||
+      hash !== window.location.hash
+    ) {
+      window.history.pushState({}, "", nextPath + nextSearch + hash);
     }
 
-    setPathname(nextPath);
+    setLocation({ pathname: nextPath, search: nextSearch });
 
     window.requestAnimationFrame(() => {
       const stage = document.querySelector('[data-stage="true"]');
@@ -58,5 +75,5 @@ export function useRouter() {
     });
   }, []);
 
-  return { pathname, navigate };
+  return { pathname: location.pathname, search: location.search, navigate };
 }

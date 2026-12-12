@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { getCloudAnswer } from "../data/faq";
+import { streamAsk } from "../utils/api";
 import { fillDitherCell, mulberry32 } from "../utils/sky";
 import "../styles/ask-panel.css";
 
@@ -49,26 +50,65 @@ export default function AskPanel({
   inkConfig = { deep: "#00AAFF", mid: "#77CCFF" },
 }) {
   const [question, setQuestion] = useState("");
-  const [answer, setAnswer] = useState(null);
+  const [answerText, setAnswerText] = useState("");
   const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
+  const [history, setHistory] = useState([]);
+  const abortRef = useRef(null);
 
-  const submitQuestion = (rawText) => {
+  useEffect(() => {
+    return () => {
+      abortRef.current?.abort();
+    };
+  }, []);
+
+  const submitQuestion = async (rawText) => {
     const text = rawText.trim();
-    if (!text) return;
-    setLoading(true);
-    setAnswer(null);
+    if (!text || loading) return;
 
-    // Simulated async delay; replace with streaming POST /api/ask when backend is added
-    window.setTimeout(() => {
-      setAnswer(getCloudAnswer(text));
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+
+    setLoading(true);
+    setErrorMsg("");
+    setAnswerText("");
+
+    try {
+      const finalReply = await streamAsk(
+        text,
+        history,
+        (partial) => {
+          setAnswerText(partial);
+        },
+        controller.signal
+      );
+      setHistory((prev) => [
+        ...prev.slice(-4),
+        { role: "user", content: text },
+        { role: "assistant", content: finalReply },
+      ]);
       setLoading(false);
-    }, 240);
+    } catch (err) {
+      if (err.name === "AbortError") return;
+      // Graceful offline fallback when API server is not running
+      setAnswerText(getCloudAnswer(text).join("\n\n"));
+      setErrorMsg("Answered locally (API server offline).");
+      setLoading(false);
+    }
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
     submitQuestion(question);
   };
+
+  const paragraphs = answerText
+    ? answerText
+        .split(/\n{2,}/)
+        .map((p) => p.trim())
+        .filter(Boolean)
+    : [];
 
   return (
     <div className={`ask-panel${large ? " large" : ""}`}>
@@ -91,17 +131,23 @@ export default function AskPanel({
       </form>
 
       <div className="ask-under">
-        {loading && (
+        {loading && paragraphs.length === 0 && (
           <div className="ask-reply ask-thinking" role="status">
             Thinking…
           </div>
         )}
 
-        {answer && (
+        {paragraphs.length > 0 && (
           <div className="ask-reply" aria-live="polite">
-            {answer.map((para) => (
-              <p key={para.slice(0, 24)}>{para}</p>
+            {paragraphs.map((para, idx) => (
+              <p key={`${idx}-${para.slice(0, 18)}`}>{para}</p>
             ))}
+          </div>
+        )}
+
+        {errorMsg && (
+          <div className="ask-reply ask-thinking" role="status">
+            <p>{errorMsg}</p>
           </div>
         )}
 

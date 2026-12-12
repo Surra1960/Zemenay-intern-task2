@@ -2,13 +2,16 @@ export const CASE_STUDIES = [
   {
     slug: "design-studio",
     href: "/work/design-studio",
+    company: "Takes",
+    companyBadge: "T",
     title: "Product prototyping made 90% faster and more traceable for teamwork",
     subtitle: "Takes, my own prototyping tool",
     tags: ["Design tool", "Design engineering", "AI"],
     industry: "Design tooling",
-    status: "In daily use",
+    timeline: "In daily use",
     team: "Just me",
-    views: 3029,
+    views: 3377,
+    hearts: 13,
     summary:
       "Takes is where I prototype in the product's own code. An iteration is about 23 minutes instead of half a day, and every version keeps who changed it and why.",
     highlights: [
@@ -16,41 +19,77 @@ export const CASE_STUDIES = [
       "Built-in decision log linking every visual state to the rationale behind it.",
       "Zero handoff drift: winning prototypes ship directly into production components.",
     ],
+    sections: [
+      {
+        heading: "Context",
+        body: "Static mocks lie about timing, keyboard behavior, and responsive wrapping. Takes puts every variation directly on an infinite canvas of real running components.",
+      },
+      {
+        heading: "Outcome",
+        body: "Cut iteration cycle time from half a day to ~23 minutes while keeping full decision traceability for founders and engineering teams.",
+      },
+    ],
   },
   {
     slug: "cal-discover",
     href: "/work/cal-discover",
+    company: "Cal.com",
+    companyBadge: "Cal",
     title: "A search bar that cut booking from 9 taps to 4",
     subtitle: "Cal.com Discover, two weeks in November 2026",
     tags: ["Product design", "Search", "Marketplace"],
-    industry: "Scheduling & Marketplace",
-    status: "Shipped",
-    team: "Cal.com Product Team",
-    views: 2418,
+    industry: "Local services marketplace",
+    timeline: "2 weeks",
+    team: "Product lead and me",
+    views: 224,
+    hearts: 7,
     summary:
-      "Redesigned the Cal.com Discover search and filtering experience so visitors go from natural intent—what, where, and when—to a confirmed booking slot in four taps.",
+      "Cal.com Discover is a marketplace for booking local services. Booking a massage in another city for a Saturday took 9 taps. I rebuilt search around one sentence, and the same errand takes 4.",
     highlights: [
       "Unified service, location, and time-of-day query bar with instant availability previews.",
-      "Inline time-slot pills right on each provider card so comparison happens before clicking in.",
+      "Results, filters, and map live on one page without context switching.",
       "Reduced booking funnel friction from 9 taps to 4 across desktop and mobile.",
+    ],
+    sections: [
+      {
+        heading: "Problem",
+        body: "Visitors arrived knowing three things at once — what they needed, where they were, and when they were free — yet had to step through fragmented forms and separate pages.",
+      },
+      {
+        heading: "Solution: Say it once",
+        body: "Unified the search bar around a natural sentence (Haircuts · New York · Tomorrow, evening) and surfaced open time-slot pills directly on provider cards.",
+      },
     ],
   },
   {
     slug: "schneider",
     href: "/work/schneider",
+    company: "Schneider Electric",
+    companyBadge: "SE",
     title: "A dashboard redesign that made $172M in 3 weeks",
     subtitle: "Schneider Electric, ADIPEC",
     tags: ["Product design", "Data visualisation", "Energy"],
-    industry: "Industrial Energy",
-    status: "Shipped at ADIPEC",
-    team: "Design & Engineering",
-    views: 4112,
+    industry: "Energy, green hydrogen",
+    timeline: "3 weeks",
+    team: "Lead designer, me, designer",
+    views: 1585,
+    hearts: 1,
     summary:
-      "Rebuilt EcoStruxure EMS green hydrogen plant monitoring into an intelligible, high-contrast operational schematic used in live executive demos at ADIPEC.",
+      "Schneider's energy management software runs plants that turn sun and wind into hydrogen and ammonia. For the world's largest energy event, three of us had three weeks to make it readable from across a room, without changing how an operator reads it.",
     highlights: [
       "Clear energy flow topology connecting utility, solar, wind, electrolyzers, and storage.",
       "At-a-glance MW / kg-per-hour KPIs with live stack health and alarm status.",
-      "Helped drive $172M in commercial pipeline within three weeks of debut.",
+      "Helped drive $172M in commercial pipeline within three weeks of debut at ADIPEC.",
+    ],
+    sections: [
+      {
+        heading: "Constraints",
+        body: "Two very different audiences used the same screen: booth visitors glancing from across a crowded hall at ADIPEC, and plant operators reading real-time breaker and stack telemetry.",
+      },
+      {
+        heading: "Eight rounds to clarity",
+        body: "Through eight rapid iterations across eleven screens, we balanced high-contrast dark-room legibility with strict industrial schematic conventions.",
+      },
     ],
   },
 ];

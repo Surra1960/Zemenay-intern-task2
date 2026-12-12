@@ -162,8 +162,12 @@
   inset: 0 0 auto 0;
   height: 92px;
   background:
-    repeating-conic-gradient(#0af 0% 25%, #7cf 0% 50%) 0 0 / 16px 16px;
-  opacity: 0.9;
+    repeating-conic-gradient(
+        var(--palette-blue) 0% 25%,
+        var(--palette-blue-light) 0% 50%
+      )
+      0 0 / 16px 16px;
+  opacity: 0.92;
 }
 
 .mockup-takes-window {

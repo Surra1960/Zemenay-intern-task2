@@ -13,6 +13,7 @@ export default function TicketCard({
   passId,
   ink = "blue",
   role,
+  sharedView = false,
 }) {
   const skyRef = useRef(null);
   const stripRef = useRef(null);
@@ -34,7 +35,11 @@ export default function TicketCard({
     });
   }, [number, ink, inkObj, passId]);
 
-  const label = `Visitor pass No. ${formattedNumber}. You are the ${formattedNumber}th person to pick up a pass here.`;
+  const meaningText = sharedView
+    ? `The ${formattedNumber}th person to pick up a pass here.`
+    : `You are the ${formattedNumber}th person to pick up a pass here.`;
+
+  const label = `Visitor pass No. ${formattedNumber}. ${meaningText}`;
 
   return (
     <span
@@ -57,10 +62,8 @@ export default function TicketCard({
       <span className={`holder${holderName ? "" : " empty"}`} dir="auto">
         {holderName || "Your name"}
       </span>
-      <span className="meaning">
-        You are the {formattedNumber}th person to pick up a pass here
-        {role ? ` · ${role}` : ""}.
-      </span>
+      {role && <span className="role-line">{role}</span>}
+      <span className="meaning">{meaningText}</span>
       <span className="facts">
         <span className="label">First visit</span>
         <span className="value">{firstVisit}</span>

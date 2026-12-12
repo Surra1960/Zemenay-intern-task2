@@ -7,6 +7,26 @@ export const NOTE_PALETTES = {
 
 export const TASTE_NOTES = [
   {
+    number: "12",
+    slug: "know-what-to-ask",
+    title: "Know what to ask",
+    stampTitle: "Know what to ask",
+    date: "8 December 2026",
+    shortDate: "2026-12",
+    kind: "Culture",
+    color: "green",
+    turn: "-1.3deg",
+    featured: true,
+    readTime: "4 min read",
+    tags: ["engineering", "craft"],
+    summary:
+      "When tools can generate ten plausible answers in seconds, leverage shifts from typing faster to asking the sharper question before anyone starts building.",
+    body: [
+      "When tools can generate ten plausible answers in seconds, leverage shifts from typing faster to asking the sharper question before anyone starts building.",
+      "Most wasted sprints don't fail on execution. They fail because nobody challenged the premise in the first ten minutes.",
+    ],
+  },
+  {
     number: "11",
     slug: "write-down-how-you-work",
     title: "Write down how you work",
@@ -15,13 +35,29 @@ export const TASTE_NOTES = [
     shortDate: "2026-12",
     kind: "Culture",
     color: "pink",
-    turn: "-1.5deg",
+    turn: "1.4deg",
     featured: true,
+    readTime: "5 min read",
+    tags: ["workflow", "engineering"],
     summary:
       "A fast way of working with AI agents makes one person fast for as long as it lives on their computer. Write it down as short pages and the next person doesn't start from nothing.",
     body: [
       "A fast way of working with AI agents makes one person fast for as long as it lives on their computer. Write it down as short pages and the next person doesn't start from nothing.",
       "Every workflow that stays unwritten becomes tribal folklore. When you distill the exact checks, prompts, and edge cases into a one-page guide, speed compounds across the whole team instead of evaporating when tabs close.",
+    ],
+    sections: [
+      {
+        heading: "In short",
+        text: "Write short, concrete workflow pages for every recurring job — Queue, Lead, Builder, Reviewer, Tester — so knowledge transfers directly instead of living in one person's terminal history.",
+      },
+      {
+        heading: "The setup I couldn't have",
+        text: "Early on, every refinement lived in memory and ad-hoc notes. Once the workflow was written down as single-purpose pages, onboarding teammates or agents took minutes instead of days.",
+      },
+      {
+        heading: "From one person to the team",
+        text: "Good documentation is not an archive after the fact; it is an executable checklist you refine every time reality surprises you.",
+      },
     ],
   },
   {
@@ -70,7 +106,7 @@ export const TASTE_NOTES = [
     kind: "Culture",
     color: "green",
     turn: "1.4deg",
-    featured: true,
+    featured: false,
     summary:
       "Show a prototype in static slides and the feedback optimizes pixels. Put real code in someone's hands and the review immediately shifts to how it actually feels.",
     body: [

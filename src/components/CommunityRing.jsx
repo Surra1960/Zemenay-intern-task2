@@ -91,13 +91,12 @@ export default function CommunityRing({ onSelectItem }) {
         // Cylindrical ring projection: front items closer & sharp, back items blurred & faded
         const depth = (cos + 1) / 2; // 0 (back) .. 1 (front)
         const radiusX = 520;
-        const radiusY = 175;
         const tx = sin * radiusX;
-        const ty = cos * radiusY * 0.45 + Math.sin(theta * 2) * 38;
-        const scale = 0.56 + depth * 0.48;
+        const ty = cos * 155 + 68 + Math.sin(theta * 2) * 26;
+        const scale = 0.56 + depth * 0.44;
         const opacity = 0.22 + depth * 0.78;
         const blurPx = Math.max(0, (1 - depth) * 4.5);
-        const zIndex = Math.round(depth * 40);
+        const zIndex = Math.round(depth * 22);
         const cardH = Math.round(168 * item.aspect);
 
         return (

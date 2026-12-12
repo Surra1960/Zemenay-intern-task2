@@ -164,7 +164,7 @@
   opacity: 1;
 }
 
-.hero .tight.gathered .before {
+.hero .tight.gathered .sticky.swapped .before {
   visibility: hidden;
 }
 

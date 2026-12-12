@@ -19,23 +19,32 @@
   inset: 0;
   background: var(--palette-b0);
   border-radius: 0 0 8px 8px;
-  /* Perforated top sawtooth edge + perforated tear line at 476px */
-  -webkit-mask-image:
-    radial-gradient(circle at 6px 0, transparent 3.5px, #000 3.6px),
-    radial-gradient(circle at 6px 476px, transparent 3.5px, #000 3.6px),
-    linear-gradient(#000, #000);
-  -webkit-mask-size: 12px 10px, 12px 10px, 100% 100%;
-  -webkit-mask-position: 0 0, 0 471px, 0 0;
-  -webkit-mask-repeat: repeat-x, repeat-x, no-repeat;
-  -webkit-mask-composite: intersect;
-  mask-image:
-    radial-gradient(circle at 6px 0, transparent 3.5px, #000 3.6px),
-    radial-gradient(circle at 6px 476px, transparent 3.5px, #000 3.6px),
-    linear-gradient(#000, #000);
-  mask-size: 12px 10px, 12px 10px, 100% 100%;
-  mask-position: 0 0, 0 471px, 0 0;
-  mask-repeat: repeat-x, repeat-x, no-repeat;
-  mask-composite: intersect;
+}
+
+/* Sawtooth / scalloped top perforation edge */
+.ticket-card .paper::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -5px;
+  height: 6px;
+  background-image: radial-gradient(circle at 6px 6px, var(--palette-b0) 4.5px, transparent 4.8px);
+  background-size: 12px 6px;
+  background-repeat: repeat-x;
+}
+
+/* Horizontal perforated tear line at 476px */
+.ticket-card .paper::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 472px;
+  height: 8px;
+  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.14) 2.5px, transparent 2.8px);
+  background-size: 12px 8px;
+  background-repeat: repeat-x;
 }
 
 .ticket-card .head {
@@ -67,7 +76,7 @@
 
 .ticket-card .holder {
   position: absolute;
-  top: 388px;
+  top: 382px;
   left: 20px;
   right: 20px;
   font-size: 20px;
@@ -83,9 +92,19 @@
   color: rgba(0, 0, 0, 0.35);
 }
 
+.ticket-card .role-line {
+  position: absolute;
+  top: 408px;
+  left: 20px;
+  right: 20px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--palette-b60);
+}
+
 .ticket-card .meaning {
   position: absolute;
-  top: 418px;
+  top: 432px;
   left: 20px;
   right: 20px;
   font-size: 13px;

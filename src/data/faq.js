@@ -45,8 +45,7 @@ export const ABOUT_ASK_PILLS = [
 ];
 
 /**
- * Frontend-only placeholder knowledge responder for AskPanel.
- * TODO: Replace with streaming `POST /api/ask` backend endpoint.
+ * Local offline fallback responder used only if streaming `POST /api/ask` is unreachable.
  */
 export function getCloudAnswer(question) {
   const q = question.toLowerCase();
