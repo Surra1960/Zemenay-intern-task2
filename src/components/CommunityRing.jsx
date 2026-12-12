@@ -6,7 +6,7 @@ export default function CommunityRing({ onSelectItem }) {
   const [angle, setAngle] = useState(0);
   const animRef = useRef({
     angle: 0,
-    velocity: 0.0018,
+    velocity: 0.0038,
     dragging: false,
     lastX: 0,
     movedDist: 0,
@@ -20,8 +20,8 @@ export default function CommunityRing({ onSelectItem }) {
       const s = animRef.current;
       if (!s.dragging) {
         s.angle += s.velocity;
-        // Gently decay drag inertia back toward subtle idle drift
-        const idle = reducedMotion ? 0 : 0.0014;
+        // Gently decay drag inertia back toward smooth orbital drift
+        const idle = reducedMotion ? 0 : 0.0038;
         s.velocity = s.velocity * 0.94 + idle * 0.06;
       }
       setAngle(s.angle);
@@ -88,16 +88,16 @@ export default function CommunityRing({ onSelectItem }) {
         const theta = (idx / total) * Math.PI * 2 + angle;
         const sin = Math.sin(theta);
         const cos = Math.cos(theta);
-        // Cylindrical ring projection: front items closer & sharp, back items blurred & faded
+        // Cylindrical ring projection: front items orbit cleanly in front, rear items softly recede behind text
         const depth = (cos + 1) / 2; // 0 (back) .. 1 (front)
-        const radiusX = 520;
+        const radiusX = 540;
         const tx = sin * radiusX;
         const ty = cos * 155 + 68 + Math.sin(theta * 2) * 26;
         const scale = 0.56 + depth * 0.44;
-        const opacity = 0.22 + depth * 0.78;
-        const blurPx = Math.max(0, (1 - depth) * 4.5);
-        const zIndex = Math.round(depth * 22);
-        const cardH = Math.round(168 * item.aspect);
+        const opacity = 0.28 + depth * 0.72;
+        const blurPx = depth < 0.42 ? (0.42 - depth) * 4 : 0;
+        const zIndex = cos >= 0 ? Math.round(21 + depth * 20) : Math.round(depth * 18);
+        const cardH = Math.round(176 * item.aspect);
 
         return (
           <button

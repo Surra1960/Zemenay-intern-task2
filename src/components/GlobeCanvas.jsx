@@ -25,9 +25,9 @@ export default function GlobeCanvas({ progress = 1, deep = "#00AAFF", mid = "#77
 
     ctx.clearRect(0, 0, w, h);
 
-    const radius = Math.min(w, h) * 0.34;
+    const radius = Math.min(w, h) * 0.27;
     const cx = w * 0.5;
-    const cy = h * 0.41;
+    const cy = h * 0.377;
     const cell = Math.max(8, Math.round((radius * 2) / 36));
     const cols = Math.ceil((radius * 2) / cell);
     const rand = mulberry32(404);
@@ -39,10 +39,6 @@ export default function GlobeCanvas({ progress = 1, deep = "#00AAFF", mid = "#77
     ctx.beginPath();
     ctx.arc(cx, cy, radius, 0, Math.PI * 2);
     ctx.clip();
-
-    // Sea background inside globe
-    ctx.fillStyle = "rgba(255, 255, 255, 0.14)";
-    ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
 
     for (let gy = 0; gy < cols; gy += 1) {
       for (let gx = 0; gx < cols; gx += 1) {

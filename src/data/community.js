@@ -5,7 +5,7 @@ export const COMMUNITY_ITEMS = [
     location: "SpaceX / Starbase",
     palette: ["#2d3b4e", "#5b7083"],
     aspect: 1.32,
-    image: null, // TODO: Optional "/assets/images/elon-720.webp"
+    image: "/assets/community/elon-720-BZmolCLi.webp",
   },
   {
     id: "dcta-award",
@@ -13,7 +13,7 @@ export const COMMUNITY_ITEMS = [
     location: "Awards stage",
     palette: ["#3a1114", "#8a1e24"],
     aspect: 0.78,
-    image: null,
+    image: "/assets/community/dcta-award-720-BhmkVyJD.webp",
   },
   {
     id: "bay-area",
@@ -21,7 +21,7 @@ export const COMMUNITY_ITEMS = [
     location: "San Francisco",
     palette: ["#253529", "#4f6d56"],
     aspect: 0.85,
-    image: null,
+    image: "/assets/community/bay-area-720-DS1GAWAn.webp",
   },
   {
     id: "studio-laugh",
@@ -29,7 +29,7 @@ export const COMMUNITY_ITEMS = [
     location: "Studio",
     palette: ["#4a433b", "#8b7f71"],
     aspect: 1.28,
-    image: null,
+    image: "/assets/community/studio-laugh-720-DgJPTxyY.webp",
   },
   {
     id: "mobbin-office",
@@ -37,7 +37,7 @@ export const COMMUNITY_ITEMS = [
     location: "Mobbin",
     palette: ["#1e2838", "#476082"],
     aspect: 0.88,
-    image: null,
+    image: "/assets/community/mobbin-office-720-CdIxIAM-.webp",
   },
   {
     id: "workshop",
@@ -45,7 +45,7 @@ export const COMMUNITY_ITEMS = [
     location: "Design night",
     palette: ["#3e3124", "#7b6248"],
     aspect: 0.75,
-    image: null,
+    image: "/assets/community/workshop-720-BsYzSq7u.webp",
   },
   {
     id: "imperial",
@@ -53,7 +53,7 @@ export const COMMUNITY_ITEMS = [
     location: "London",
     palette: ["#222226", "#4f505a"],
     aspect: 1.25,
-    image: null,
+    image: "/assets/community/imperial-720-ayr034LH.webp",
   },
   {
     id: "hackathon",
@@ -61,7 +61,7 @@ export const COMMUNITY_ITEMS = [
     location: "Hackathon",
     palette: ["#1f2e36", "#3f5d6e"],
     aspect: 0.82,
-    image: null,
+    image: "/assets/community/hackathon-720-5wejHDE4.webp",
   },
   {
     id: "sunny-crew",
@@ -69,7 +69,7 @@ export const COMMUNITY_ITEMS = [
     location: "Summer meetup",
     palette: ["#38462c", "#6c8754"],
     aspect: 1.24,
-    image: null,
+    image: "/assets/community/sunny-crew-720-C3FksvDa.webp",
   },
   {
     id: "garden",
@@ -77,7 +77,7 @@ export const COMMUNITY_ITEMS = [
     location: "The Hague",
     palette: ["#3a443c", "#6e7f71"],
     aspect: 1.38,
-    image: null,
+    image: "/assets/community/garden-720-BwUkfPSH.webp",
   },
   {
     id: "lecture",
@@ -85,7 +85,7 @@ export const COMMUNITY_ITEMS = [
     location: "University lecture",
     palette: ["#433322", "#8b6d49"],
     aspect: 0.76,
-    image: null,
+    image: "/assets/community/lecture-720-CxuJszNN.webp",
   },
   {
     id: "cursor-cafe",
@@ -93,7 +93,7 @@ export const COMMUNITY_ITEMS = [
     location: "Cursor Café",
     palette: ["#282828", "#595959"],
     aspect: 1.2,
-    image: null,
+    image: "/assets/community/cursor-cafe-720-OBNXK92g.webp",
   },
   {
     id: "marathon-amsterdam",
@@ -101,7 +101,7 @@ export const COMMUNITY_ITEMS = [
     location: "Amsterdam",
     palette: ["#243342", "#51708f"],
     aspect: 1.35,
-    image: null,
+    image: "/assets/community/marathon-amsterdam-720-Dnnq525G.webp",
   },
   {
     id: "festival",
@@ -109,7 +109,7 @@ export const COMMUNITY_ITEMS = [
     location: "Design Festival",
     palette: ["#4a3822", "#9e7748"],
     aspect: 0.78,
-    image: null,
+    image: "/assets/community/festival-720-DU7_veEm.webp",
   },
   {
     id: "lectern",
@@ -117,6 +117,6 @@ export const COMMUNITY_ITEMS = [
     location: "Main stage",
     palette: ["#2d2533", "#604e6e"],
     aspect: 0.78,
-    image: null,
+    image: "/assets/community/lectern-720-C3SWpUgL.webp",
   },
 ];

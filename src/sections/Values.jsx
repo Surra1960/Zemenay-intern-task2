@@ -65,6 +65,7 @@ export default function Values({ inkConfig }) {
     const update = () => {
       if (reducedMotion) {
         sticky.style.setProperty("--blue", "1");
+        sticky.style.setProperty("--labels", "1");
         sticky.style.setProperty("--copy", "1");
         setProgress(1);
         return;
@@ -74,10 +75,12 @@ export default function Values({ inkConfig }) {
       const travel = Math.max(1, rect.height - sRect.height);
       const p = Math.max(0, Math.min(1, -rect.top / travel));
 
-      // Blue transitions quickly in first 25%, copy rises between 18% and 42%
-      const blue = Math.max(0, Math.min(1, (p + 0.12) / 0.28));
-      const copy = Math.max(0, Math.min(1, (p - 0.1) / 0.25));
+      // Background turns blue/ink quickly, globe labels show immediately, copy enters near settled view
+      const blue = Math.max(0, Math.min(1, (p + 0.12) / 0.24));
+      const labels = Math.max(0, Math.min(1, (p + 0.12) / 0.2));
+      const copy = Math.max(0, Math.min(1, (p - 0.28) / 0.24));
       sticky.style.setProperty("--blue", String(blue));
+      sticky.style.setProperty("--labels", String(labels));
       sticky.style.setProperty("--copy", String(copy));
       setProgress(p);
     };

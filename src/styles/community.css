@@ -30,10 +30,10 @@
   translate: -50% -50%;
   padding: 0;
   border: 0;
-  border-radius: 40px;
+  border-radius: 32px;
   overflow: hidden;
   background: var(--card-background-filled);
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.14);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
   cursor: pointer;
   will-change: transform, opacity;
 }
@@ -86,14 +86,14 @@
 
 .community-centre {
   position: relative;
-  z-index: 25;
+  z-index: 20;
   height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 0 20px 84px;
+  padding: 0 20px;
   pointer-events: none;
 }
 
@@ -110,15 +110,11 @@
 
 .community-centre p {
   width: min(90%, 30rem);
-  margin: 28px 0 0;
+  margin: 24px 0 0;
   color: color-mix(in srgb, var(--ink) 66%, transparent);
   font-size: 17px;
   line-height: 1.42;
   text-wrap: balance;
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(6px);
-  padding: 8px 14px;
-  border-radius: 14px;
 }
 
 .partner-badge {
