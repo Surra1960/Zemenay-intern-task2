@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import GlobeCanvas from "../components/GlobeCanvas";
-import { ArrowUpRightIcon, HorseMark } from "../components/Icons";
+import { ArrowUpRightIcon } from "../components/Icons";
+import AnimatedHorse from "../components/AnimatedHorse";
 import ManifestoDialog from "../components/ManifestoDialog";
 import { VALUES_COPY } from "../data/values";
 import { fillDitherCell, mulberry32 } from "../utils/sky";
@@ -113,7 +114,7 @@ export default function Values({ inkConfig }) {
                   <circle cx="268" cy="122" r="4" fill="#FFFFFF" />
                 </svg>
 
-                <HorseMark size={52} className="values-horse" />
+                <AnimatedHorse size={80} className="values-horse" />
 
                 <span className="values-pin values-pin-pl">
                   <span>🇵🇱</span>
