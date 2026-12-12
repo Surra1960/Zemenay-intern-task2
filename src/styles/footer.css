@@ -17,7 +17,8 @@
   transform: translateX(-50%);
   width: min(760px, 92vw);
   height: min(460px, 52vh);
-  pointer-events: none;
+  pointer-events: auto;
+  display: block;
 }
 
 .site-footer-words {
