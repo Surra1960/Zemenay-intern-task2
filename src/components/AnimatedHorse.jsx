@@ -22,29 +22,38 @@ const RIG = {
   tail: { clip: "19.2,25 19.2,14.5 19.84,11.85 24.53,6.4 30,6.4 30,25", pivot: [19.84, 11.85], disc: 0 },
 };
 
+// Body cutout polygons (xl from original bundle) so limb joints overlap seamlessly with torso
+const BODY_HOLES = [
+  "-2,11.8 6.2,15.7 6.2,22 -2,22",
+  "6.2,15.3 19.2,15.3 19.2,22 6.2,22",
+  "-2,5.72 7.4,5.72 16,1.35 16,-4 -2,-4",
+  "19.2,25 19.2,14.5 19.84,11.85 28.14,6.4 30,6.4 30,25",
+];
+
+function tracePolygon(path, polyStr) {
+  const tokens = polyStr.trim().split(/\s+/);
+  for (let i = 0; i < tokens.length; i += 1) {
+    const [px, py] = tokens[i].split(",").map(Number);
+    if (i === 0) path.moveTo(px, py);
+    else path.lineTo(px, py);
+  }
+  path.closePath();
+}
+
 let cachedMask = null;
 function getHorseMask() {
   if (cachedMask) return cachedMask;
   const mark = new Path2D(HORSE_PATH);
   const body = new Path2D();
   body.rect(-10, -10, 50, 50);
-  const clips = {};
+  for (const hole of BODY_HOLES) {
+    tracePolygon(body, hole);
+  }
 
+  const clips = {};
   for (const [key, val] of Object.entries(RIG)) {
     const path = new Path2D();
-    const tokens = val.clip.trim().split(/\s+/);
-    for (let i = 0; i < tokens.length; i += 1) {
-      const [px, py] = tokens[i].split(",").map(Number);
-      if (i === 0) {
-        path.moveTo(px, py);
-        body.moveTo(px, py);
-      } else {
-        path.lineTo(px, py);
-        body.lineTo(px, py);
-      }
-    }
-    path.closePath();
-    body.closePath();
+    tracePolygon(path, val.clip);
     clips[key] = path;
   }
 
