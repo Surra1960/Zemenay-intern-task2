@@ -35,6 +35,17 @@ export default function GlobeCanvas({ progress = 1, deep = "#00AAFF", mid = "#77
     // Subtle rotation offset driven by scroll progress
     const lonOffset = (1 - progress) * 1.4;
 
+    // Soften solid white land tiles immediately around the horse so all 4 white legs stay crisp
+    const smooth = (x) => x * x * (3 - 2 * x);
+    const leg1 = smooth(Math.max(0, Math.min(1, (progress - 0.12) / 0.28)));
+    const leg2 = smooth(Math.max(0, Math.min(1, (progress - 0.45) / 0.4)));
+    const routeX = progress < 0.45 ? 245 + (268 - 245) * leg1 : 268 + (200 - 268) * leg2;
+    const routeY = progress < 0.45 ? 108 + (122 - 108) * leg1 : 122 + (205 - 122) * leg2;
+    const overlaySize = Math.min(486, rect.width * 0.76, rect.height * 0.54) * dpr;
+    const horseCx = cx + ((routeX - 200) / 400) * overlaySize;
+    const horseCy = cy + ((routeY - 200) / 400) * overlaySize - overlaySize * 0.04;
+    const clearR = Math.max(44 * dpr, radius * 0.26);
+
     ctx.save();
     ctx.beginPath();
     ctx.arc(cx, cy, radius, 0, Math.PI * 2);
@@ -61,6 +72,10 @@ export default function GlobeCanvas({ progress = 1, deep = "#00AAFF", mid = "#77
         else if (continent > 0.34) tone = 3;
         else if (continent > 0.12) tone = 2;
         else if (continent > -0.05) tone = 1;
+
+        const distToHorse = Math.hypot(px + cell * 0.5 - horseCx, py + cell * 0.5 - horseCy);
+        if (distToHorse < clearR * 0.78) tone = Math.min(tone, 1);
+        else if (distToHorse < clearR) tone = Math.min(tone, 2);
 
         if (tone > 0) {
           fillDitherCell(ctx, px, py, cell, tone, "#FFFFFF", mid, deep);

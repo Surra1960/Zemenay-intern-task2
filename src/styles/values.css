@@ -71,9 +71,10 @@
   position: absolute;
   left: 50%;
   top: 51.25%;
+  z-index: 3;
   transform: translate(-50%, -82%);
   color: #fff;
-  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.22));
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.24));
 }
 
 .values-route-svg {
@@ -85,6 +86,7 @@
 
 .values-pin {
   position: absolute;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   gap: 6px;
