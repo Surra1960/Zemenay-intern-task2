@@ -94,6 +94,15 @@ export default function Values({ inkConfig }) {
     };
   }, []);
 
+  // Compute horse position along the route (Poland -> Netherlands -> Center/US)
+  const smooth = (x) => x * x * (3 - 2 * x);
+  const leg1 = smooth(Math.max(0, Math.min(1, (progress - 0.12) / 0.28)));
+  const leg2 = smooth(Math.max(0, Math.min(1, (progress - 0.45) / 0.4)));
+  const routeX = progress < 0.45 ? 245 + (268 - 245) * leg1 : 268 + (200 - 268) * leg2;
+  const routeY = progress < 0.45 ? 108 + (122 - 108) * leg1 : 122 + (205 - 122) * leg2;
+  const horseLeftPct = (routeX / 400) * 100;
+  const horseTopPct = (routeY / 400) * 100;
+
   return (
     <>
       <div id="about" ref={sectionRef} className="block values">
@@ -115,9 +124,17 @@ export default function Values({ inkConfig }) {
                   />
                   <circle cx="245" cy="108" r="4" fill="#FFFFFF" />
                   <circle cx="268" cy="122" r="4" fill="#FFFFFF" />
+                  <circle cx={routeX} cy={routeY} r="4.5" fill="#FFFFFF" />
                 </svg>
 
-                <AnimatedHorse size={80} className="values-horse" />
+                <AnimatedHorse
+                  size={84}
+                  className="values-horse"
+                  style={{
+                    left: `${horseLeftPct}%`,
+                    top: `${horseTopPct}%`,
+                  }}
+                />
 
                 <span className="values-pin values-pin-pl">
                   <span>🇵🇱</span>
